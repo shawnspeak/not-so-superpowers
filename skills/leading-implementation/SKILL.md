@@ -18,9 +18,13 @@ contexts.
 - The **plan** is a coordination aid. Reshape it freely when evidence
   demands, and record why; at the full tier the revised spec file rides the
   next commit, so the committed Plan never lags the one the lead works from.
-- Build the **simplest implementation that satisfies the acceptance
-  criteria**. Abstractions, configurability, and defenses the contract does
-  not demand are scope creep, not diligence.
+- Leave the **simplest codebase that satisfies the acceptance criteria**,
+  not the smallest diff. Before adding code, look for what already does the
+  job and extend it. Where the code the change touches is badly shaped for
+  it, reshape that code first, in a behavior-preserving commit of its own.
+  Restructuring the change does not need, abstractions with no present use,
+  and configurability or defenses the contract does not demand are scope
+  creep, not diligence.
 - **Extend an existing test before adding one.** One test may prove
   several acceptance criteria; write no test for what the type checker
   already proves.
@@ -163,11 +167,15 @@ silently grinding.
 The lead owns shared interfaces, integration, aggregate verification, and
 the final report. Before declaring done, once:
 
-1. run the relevant full validation, not just per-slice checks;
-2. inspect the aggregate diff — integration seams, accidental inclusions,
+1. inspect the aggregate diff — integration seams, accidental inclusions,
    leftover scaffolding;
-3. check every acceptance criterion against evidence;
-4. report what changed, the evidence, and remaining uncertainty, in brief —
+2. reread that diff for quality alone — duplication, functions doing
+   several jobs, unclear names, comments making up for unclear code — and
+   fix what you find in the code the change touches, before the completion
+   review where one is due, so the reviewer sees the result;
+3. run the relevant full validation, not just per-slice checks;
+4. check every acceptance criterion against evidence;
+5. report what changed, the evidence, and remaining uncertainty, in brief —
    citing evidence rather than replaying it. Never infer success from a
    delegate's claim, a reviewer's approval, or a single passing command.
 

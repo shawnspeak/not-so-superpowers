@@ -122,9 +122,14 @@ language is the engineering.
   completion cannot) and runs once — review feeds it, never replaces it.
 - **Contract binds, plan coordinates.** Skills must never let the contract
   change silently; plan reshaping is free but recorded. The contract
-  bounds ambition as well as scope: the lead builds the simplest
-  implementation that satisfies the acceptance criteria — abstractions or
-  defenses the spec does not demand are scope creep, not diligence. Tests
+  bounds ambition as well as scope: the lead leaves the simplest
+  codebase that satisfies the acceptance criteria — abstractions with
+  no present use and defenses the spec does not demand are scope creep, not
+  diligence. Simplest is judged on the resulting code, not the size of the
+  diff: the lead extends what exists, reshapes code badly shaped for the
+  change in a behavior-preserving commit of its own, and rereads the aggregate diff for
+  quality before the final validation, since review ranks maintainability
+  below correctness and does not block on it. Tests
   are held to the same bound: the lead extends an existing test before
   adding one, and a reviewer may name a test surplus — fixed by deleting
   it, never blocking. The defect-fix test that fails before the fix stays.
