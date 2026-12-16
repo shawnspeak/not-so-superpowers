@@ -54,7 +54,9 @@ Spend attention in this order:
 5. **Maintainability and fit** — repository conventions followed or
    fought; anything over-built beyond what the contract demands.
 6. **Adequacy of verification** — do the checks establish the criteria, or
-   merely pass?
+   merely pass? Is any test the change adds or edits surplus — one that
+   duplicates another, proves what the type checker already proves, or
+   pins how the code is written rather than what it does?
 
 The order structures attention, not the report: a category with nothing
 material earns silence, not a section.
@@ -69,6 +71,10 @@ Report every finding, labeled:
 - **Material** — worth fixing, does not gate completion; the decision is
   recorded either way.
 - **Minor** — noted briefly.
+
+A surplus-test finding names the other test that already proves the same
+behavior, or states that no criterion and no caller depends on what the
+test asserts. It is fixed by deleting the test, and is never Blocking.
 
 A finding without a concrete failure scenario or contract citation is an
 **opinion**; report it labeled as such rather than dropping it. The

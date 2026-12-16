@@ -124,7 +124,10 @@ language is the engineering.
   change silently; plan reshaping is free but recorded. The contract
   bounds ambition as well as scope: the lead builds the simplest
   implementation that satisfies the acceptance criteria — abstractions or
-  defenses the spec does not demand are scope creep, not diligence.
+  defenses the spec does not demand are scope creep, not diligence. Tests
+  are held to the same bound: the lead extends an existing test before
+  adding one, and a reviewer may name a test surplus — fixed by deleting
+  it, never blocking. The defect-fix test that fails before the fix stays.
 - **Each rule has one home.** A rule lives in exactly one skill; others
   point to it by skill name rather than restating it — sizing and spec rules
   in `routing-work`, workspace and commit rules in `leading-implementation`,

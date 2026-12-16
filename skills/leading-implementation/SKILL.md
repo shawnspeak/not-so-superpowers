@@ -21,6 +21,9 @@ contexts.
 - Build the **simplest implementation that satisfies the acceptance
   criteria**. Abstractions, configurability, and defenses the contract does
   not demand are scope creep, not diligence.
+- **Extend an existing test before adding one.** One test may prove
+  several acceptance criteria; write no test for what the type checker
+  already proves.
 - Implement **coherent vertical slices**, each verified by its own
   acceptance criteria and commands — not horizontal layers or micro-steps.
 - **Replan when evidence invalidates an assumption.** Evidence that only
